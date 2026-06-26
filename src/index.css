@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Satoshi', system-ui, sans-serif;
+    background-color: #FAF8F5;
+    color: #26201c;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink-950 text-cream font-display font-semibold px-6 py-3 tracking-wide transition-all duration-200 hover:bg-ember-500 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-ink-950 text-ink-950 font-display font-semibold px-6 py-3 tracking-wide transition-all duration-200 hover:bg-ink-950 hover:text-cream active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-ink-700 font-body font-medium px-4 py-2 transition-all duration-200 hover:text-ink-950 hover:bg-ink-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .input-field {
+    @apply w-full bg-cream border border-ink-200 text-ink-900 placeholder-ink-400 px-4 py-3 focus:outline-none focus:border-ink-950 transition-colors duration-200 font-body;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-ink-950 tracking-tight;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-3 py-1 text-xs font-mono font-medium tracking-wider uppercase;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #edeae3;
+}
+::-webkit-scrollbar-thumb {
+  background: #a39477;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #625448;
+}
+
+/* Page transition */
+.page-enter {
+  animation: fadeIn 0.3s ease forwards;
+}
